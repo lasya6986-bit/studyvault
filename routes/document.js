@@ -1,5 +1,8 @@
 const express=require("express");
 const multer=require("multer");
+const fs=require("fs");
+const path=require("path");
+const mongoose=require("mongoose");
 
 const Document=require("../models/Document");
 
@@ -11,7 +14,7 @@ const upload=multer({dest:"uploads/"});
 
 router.get("/",authMiddleware,async(req,res)=>{
    try{
-      let documents=await Document.find({owner: req.userId }). sort({createdAt: -1});
+      const documents=await Document.find({owner: req.userId }). sort({createdAt: -1});
      
        res.json(documents);
 } 
@@ -56,5 +59,33 @@ router.post("/", authMiddleware, upload.single("file"), async (req, res) => {
     }
 });
 
+
+router.delete("/:id",authMiddleware,async(req,res)=>{
+   try{
+       if(!mongoose.isValidObjectId(req.params.id)){
+        return res.status(400).json({message:"Invalid id"});
+      } 
+     const doc=await Document.findOne({_id:req.params.id,owner:req.userId});
+
+if(!doc){
+return res.status(404).json({message:"Document not found"});
+}
+try{
+await fs.promises.unlink(path.join("uploads",doc.filename));
+} 
+catch (e){
+  if(e.code!=="ENOENT") throw e;
+}
+
+await doc.deleteOne();
+
+return res.json({message:"Document deleted"});
+}
+catch(err){
+   console.log(err.code);
+   return status(500).json({message:"Server error"});
+}
+});
+ 
 
 module.exports=router;
