@@ -9,6 +9,19 @@ const router=express.Router();
 
 const upload=multer({dest:"uploads/"});
 
+router.get("/",authMiddleware,async(req,res)=>{
+   try{
+      let documents=await Document.find({owner: req.userId }). sort({createdAt: -1});
+     
+       res.json(documents);
+} 
+catch (error) {
+        console.error(error);
+        return res.status(500).json({
+            message: "Server error"
+        });
+    }
+});
 router.post("/", authMiddleware, upload.single("file"), async (req, res) => {
     try {
         if (!req.file) {
