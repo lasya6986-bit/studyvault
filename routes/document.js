@@ -10,7 +10,28 @@ const authMiddleware=require("../middleware/auth");
 
 const router=express.Router();
 
-const upload=multer({dest:"uploads/"});
+const storage = multer.diskStorage({
+    destination:(req,file,cb)=> cb(null,"uploads/"),
+    filename:(req,res,cb) =>{
+        const unique= Date.now() + "-" + Math.round(Math.random()*1e9);
+        cb(null,unique+ ".pdf");
+    },
+});
+
+const fileFilter=(req,file,cb)=>{
+    if(file.mimetype === "application/pdf"){
+        cb(null,true);
+    }
+    else{
+        cb(new Error("Only pdf files are allowed"));
+    }
+};
+
+const upload=multer({
+    storage,
+    fileFilter,
+    limits:{fileSize: 10*1024*1024},
+});
 
 router.get("/",authMiddleware,async(req,res)=>{
    try{
@@ -34,6 +55,8 @@ router.post("/", authMiddleware, upload.single("file"), async (req, res) => {
         }
 
         if (!req.body.title) {
+
+            await fs.promises.unlink(req.file.path);
             return res.status(400).json({
                 message: "Title is required"
             });
