@@ -12,7 +12,8 @@ const mongoose = require("mongoose");
 const cors=require("cors");
 const app = express();
 
-app.use(cors());
+const allowedOrigins = [process.env.FRONTEND_URL, "http://localhost:5173"].filter(Boolean);
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 mongoose
