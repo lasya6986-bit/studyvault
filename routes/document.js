@@ -8,6 +8,8 @@ const Document=require("../models/Document");
 
 const authMiddleware=require("../middleware/auth");
 
+fs.mkdirSync("uploads", { recursive: true });
+
 const router=express.Router();
 
 const storage = multer.diskStorage({
