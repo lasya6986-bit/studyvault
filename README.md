@@ -6,7 +6,7 @@ StudyVault allows users to register, log in, upload PDF documents, and manage th
 
 🚀 Live Application
 
-"Open StudyVault" (https://studyvault-nu-five.vercel.app/)
+[Open StudyVault](https://studyvault-nu-five.vercel.app/)
 
 ✨ Features
 
@@ -55,10 +55,10 @@ StudyVault follows a client-server architecture.
 
 Main MongoDB collections:
 
-- "users" – user account information.
-- "documents" – document metadata and ownership.
-- "uploads.files" – GridFS file metadata.
-- "uploads.chunks" – actual PDF file data.
+- `users`– user account information.
+- `documents` – document metadata and ownership.
+- `uploads.files` – GridFS file metadata.
+- `uploads.chunks` – actual PDF file data.
 
 ⚙️ Run Locally
 
@@ -89,7 +89,7 @@ Optional:
 
 USE_GOOGLE_DNS=true
 
-Never commit your ".env" file or expose your credentials.
+Never commit your  `.env` file or expose your credentials.
 
 4. Start the backend
 
